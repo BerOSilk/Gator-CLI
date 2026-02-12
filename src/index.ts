@@ -1,8 +1,15 @@
-import { readConfig, setUser } from "./config";
+import { CommandRegistry, handlerLogin, RegisterCommand, runCommand } from "./commands";
 
 function main() {
-    setUser("Baraa");
-    console.log(readConfig());
+    const registry: CommandRegistry = {};
+    RegisterCommand(registry, "login", handlerLogin);
+    const argv = process.argv.slice(2);
+    if(argv.length === 0){
+        throw new Error("not enough arguments were provided")
+    }
+    const cmdName = argv[0];
+    const args = argv.slice(1);
+    runCommand(registry, cmdName, ...args);
 }
 
 main();
