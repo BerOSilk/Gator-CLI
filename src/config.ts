@@ -9,7 +9,7 @@ type Config = {
 
 export function setUser(user: string) {
     const config: Config = {
-        dbUrl: "postgres://example",
+        dbUrl: "postgres://wagslane:postgres@localhost:5432/gator",
         currentUserName: user,
     }
     writeConfig(config);
