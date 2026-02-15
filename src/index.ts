@@ -1,6 +1,6 @@
 import { CommandRegistry, handlerLogin, RegisterCommand, runCommand } from "./commands";
 
-function main() {
+async function main() {
     const registry: CommandRegistry = {};
     RegisterCommand(registry, "login", handlerLogin);
     const argv = process.argv.slice(2);
@@ -10,6 +10,7 @@ function main() {
     const cmdName = argv[0];
     const args = argv.slice(1);
     runCommand(registry, cmdName, ...args);
+    process.exit();
 }
 
 main();

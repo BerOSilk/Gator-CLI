@@ -1,18 +1,16 @@
 import fs from "fs";
 import os from "os";
-import path from "path";
+// import path from "path";
 
 type Config = {
     dbUrl: string,
-    currentUserName: string,
+    currentUserName?: string,
 }
 
 export function setUser(user: string) {
-    const config: Config = {
-        dbUrl: "postgres://wagslane:postgres@localhost:5432/gator",
-        currentUserName: user,
-    }
-    writeConfig(config);
+    const cfg = readConfig();
+    cfg.currentUserName = user;
+    writeConfig(cfg);
 }
 
 export function readConfig(): Config {
@@ -32,7 +30,6 @@ function writeConfig(cfg: Config) {
 function validateConfig(rawConfig: any): Config {
     if (rawConfig.dbUrl && rawConfig.currentUserName) return rawConfig as Config;
     return {
-        dbUrl: "postgres://example",
-        currentUserName: "No User",
+        dbUrl: rawConfig.dbUrl,
     }
 }

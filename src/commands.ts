@@ -1,8 +1,8 @@
 import { setUser } from "./config";
 
-type CommandHandler = (cmdName: string, ...args: string[]) => void;
+type CommandHandler = (cmdName: string, ...args: string[]) => Promise<void>;
 
-export function handlerLogin(cmdName: string, ...args: string[]) {
+export async function handlerLogin(cmdName: string, ...args: string[]) {
     if(args.length === 0){
         throw new Error("a username is required");
     }
@@ -16,6 +16,6 @@ export function RegisterCommand(registry: CommandRegistry, cmdName: string, hand
     registry[cmdName] = handler;
 }
 
-export function runCommand(registry: CommandRegistry, cmdName: string, ...args: string[]){
-    registry[cmdName]?.(cmdName, ...args);
+export async function runCommand(registry: CommandRegistry, cmdName: string, ...args: string[]){
+    await registry[cmdName]?.(cmdName, ...args);
 }
