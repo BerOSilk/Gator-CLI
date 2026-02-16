@@ -3,18 +3,12 @@ import { readConfig } from "src/config";
 import { createFeed, getFeeds } from "src/lib/db/queries/feed";
 import { createFeedFollow } from "src/lib/db/queries/feedFollow";
 import { getUser } from "src/lib/db/queries/users";
+import { User } from "src/models";
 
-export async function addFeed(cmdName: string, ...args: string[]) {
+export async function addFeed(cmdName: string, user: User, ...args: string[]) {
     if(args.length < 2){
         throw new Error("you must provide feed name and url");
     }
-    const current = readConfig().currentUserName;
-    
-    const user = await getUser(current || "");
-    if(!user){
-        throw new Error("user is not registered");
-    }
-
     const feed = await createFeed(args[0], args[1], user.id);
     await createFeedFollow(user.id, feed.id);
     console.log(feed.name, user.name);
