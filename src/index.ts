@@ -1,4 +1,6 @@
 import { CommandRegistry, RegisterCommand, runCommand } from "./commands";
+import { addFeed, listFeeds } from "./commands/feed";
+import { handlerFollow, handlerfollowing } from "./commands/feedFollow";
 import { handlerList, handlerLogin, handlerRegister, handlerReset } from "./commands/users";
 import { fetchFeed } from "./fetchfeed";
 
@@ -12,6 +14,10 @@ async function main() {
         const feed = await fetchFeed("https://www.wagslane.dev/index.xml");
         console.log(JSON.stringify(feed));
     });
+    RegisterCommand(registry, "addfeed", addFeed);
+    RegisterCommand(registry, "feeds", listFeeds);
+    RegisterCommand(registry, "follow", handlerFollow);
+    RegisterCommand(registry, "following", handlerfollowing);
     const argv = process.argv.slice(2);
     if (argv.length === 0) {
         throw new Error("not enough arguments were provided")

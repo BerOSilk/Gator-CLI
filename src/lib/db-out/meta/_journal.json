@@ -8,6 +8,27 @@
       "when": 1770894155257,
       "tag": "0000_chief_nitro",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1771152239719,
+      "tag": "0001_faulty_bug",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1771154619432,
+      "tag": "0002_unique_the_phantom",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1771182755075,
+      "tag": "0003_cultured_stryfe",
+      "breakpoints": true
     }
   ]
 }
