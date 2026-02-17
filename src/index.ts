@@ -1,8 +1,9 @@
 import { CommandRegistry, RegisterCommand, runCommand } from "./commands";
-import { addFeed, listFeeds } from "./commands/feed";
+import { addFeed, handlerAgg, listFeeds } from "./commands/feed";
 import { handlerFollow, handlerfollowing, handlerUnfollow } from "./commands/feedFollow";
 import { handlerList, handlerLogin, handlerRegister, handlerReset } from "./commands/users";
 import { fetchFeed } from "./fetchfeed";
+import { getNextFeedToFetch } from "./lib/db/queries/feed";
 import { middleWareLoggedIn } from "./middlewareLoggedIn";
 
 async function main() {
@@ -11,10 +12,7 @@ async function main() {
     RegisterCommand(registry, "register", handlerRegister);
     RegisterCommand(registry, "reset", handlerReset);
     RegisterCommand(registry, "users", handlerList);
-    RegisterCommand(registry, "agg", async () => {
-        const feed = await fetchFeed("https://www.wagslane.dev/index.xml");
-        console.log(JSON.stringify(feed));
-    });
+    RegisterCommand(registry, "agg", handlerAgg);
     RegisterCommand(registry, "addfeed", middleWareLoggedIn(addFeed));
     RegisterCommand(registry, "feeds", listFeeds);
     RegisterCommand(registry, "follow", middleWareLoggedIn(handlerFollow));
@@ -27,6 +25,7 @@ async function main() {
     const cmdName = argv[0];
     const args = argv.slice(1);
     await runCommand(registry, cmdName, ...args);
+    
     process.exit(0);
 }
 
