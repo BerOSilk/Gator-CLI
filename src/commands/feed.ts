@@ -3,6 +3,7 @@ import { readConfig } from "src/config";
 import { fetchFeed } from "src/fetchfeed";
 import { createFeed, getFeeds, getNextFeedToFetch, markFeedFetched } from "src/lib/db/queries/feed";
 import { createFeedFollow } from "src/lib/db/queries/feedFollow";
+import { createPost } from "src/lib/db/queries/posts";
 import { getUser } from "src/lib/db/queries/users";
 import { User } from "src/models";
 
@@ -50,7 +51,7 @@ async function scrapeFeed() {
     await markFeedFetched(feed.id as string);
     const fetchedFeed = await fetchFeed(feed.url as string);
     for (const itm of fetchedFeed.channel.item) {
-        console.log(itm.title);
+        await createPost(itm.title, itm.link, itm.description, new Date(itm.pubDate), feed.id as string);
     }
 }
 
@@ -63,7 +64,7 @@ function parseDuration(input: string) {
     }
 
     const [, valueStr, unit] = match;
-    const value = Number(match[1]);
+    const value = Number(valueStr);
     switch (unit) {
         case "ms":
             return value;

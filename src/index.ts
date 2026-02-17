@@ -1,9 +1,8 @@
 import { CommandRegistry, RegisterCommand, runCommand } from "./commands";
 import { addFeed, handlerAgg, listFeeds } from "./commands/feed";
 import { handlerFollow, handlerfollowing, handlerUnfollow } from "./commands/feedFollow";
+import { handlerBrowse } from "./commands/posts";
 import { handlerList, handlerLogin, handlerRegister, handlerReset } from "./commands/users";
-import { fetchFeed } from "./fetchfeed";
-import { getNextFeedToFetch } from "./lib/db/queries/feed";
 import { middleWareLoggedIn } from "./middlewareLoggedIn";
 
 async function main() {
@@ -18,6 +17,7 @@ async function main() {
     RegisterCommand(registry, "follow", middleWareLoggedIn(handlerFollow));
     RegisterCommand(registry, "following", middleWareLoggedIn(handlerfollowing));
     RegisterCommand(registry, "unfollow", middleWareLoggedIn(handlerUnfollow));
+    RegisterCommand(registry, "browse", middleWareLoggedIn(handlerBrowse));
     const argv = process.argv.slice(2);
     if (argv.length === 0) {
         throw new Error("not enough arguments were provided")
