@@ -1,6 +1,6 @@
 # Gator
 
-Gator is a **CLI RSS aggregator** that lets you:
+gator is a **CLI RSS aggregator** that lets you:
 
 - Add RSS feeds and store them in **PostgreSQL**
 - Follow/unfollow feeds added by other users
