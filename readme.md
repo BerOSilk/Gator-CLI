@@ -115,5 +115,3 @@ When running in this repo, use `npm start --` instead of `gator` (see examples a
 
 - **Config file not found**: ensure `~/.gatorconfig.json` exists and contains a valid `dbUrl`.
 - **Migrations fail**: drizzle-kit also reads `~/.gatorconfig.json`, so create the config file *before* running `npm run migrate`.
-
-
